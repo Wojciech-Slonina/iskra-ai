@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101619">
+<title>Iskra AI — Oficjalna strona</title>
+<style>
+:root {
+  --bg: #101619;
+  --glass: rgba(255,255,255,.045);
+  --accent: #83d8bc;
+  --text: #edf5f2;
+  --muted: #9cadaa;
+  --border: rgba(255,255,255,.12);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  line-height: 1.65;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 15% 15%, #193e35, transparent 50%),
+    radial-gradient(ellipse at 90% 60%, #233139, transparent 50%);
+}
+a { color: inherit; text-decoration: none; }
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(16,22,25,.82);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1200px;
+  margin: auto;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+.logo span { color: var(--accent); }
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  font-size: 14px;
+}
+.links a:hover { color: var(--accent); }
+.hero {
+  text-align: center;
+  max-width: 1000px;
+  margin: auto;
+  padding: 110px 24px 80px;
+  animation: appear .8s ease;
+}
+@keyframes appear {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.tag {
+  display: inline-block;
+  padding: 7px 17px;
+  border: 1px solid #477c6c;
+  border-radius: 30px;
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+h1 {
+  font-size: clamp(44px, 8vw, 92px);
+  line-height: 1.05;
+  letter-spacing: -3px;
+  margin: 28px 0;
+  background: linear-gradient(120deg,#fff,#83d8bc);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.hero p {
+  color: var(--muted);
+  font-size: 19px;
+  max-width: 690px;
+  margin: 24px auto 36px;
+}
+.button {
+  display: inline-block;
+  padding: 15px 26px;
+  border-radius: 15px;
+  background: var(--accent);
+  color: #10251e;
+  font-weight: 700;
+  transition: .25s;
+  margin: 5px;
+}
+.button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 35px #83d8bc30;
+}
+.secondary {
+  color: var(--text);
+  background: var(--glass);
+  border: 1px solid var(--border);
+}
+section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 60px 24px;
+  scroll-margin-top: 100px;
+}
+h2 {
+  font-size: clamp(28px,5vw,42px);
+  letter-spacing: -1px;
+  margin-bottom: 10px;
+}
+.subtitle { color: var(--muted); margin-bottom: 32px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 18px;
+}
+.card {
+  padding: 28px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  backdrop-filter: blur(20px);
+  box-shadow: inset 0 1px 0 #ffffff0a;
+  transition: .3s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #83d8bc60;
+}
+.card h3 { margin: 12px 0; }
+.card p { color: var(--muted); }
+.symbol { color: var(--accent); font-size: 30px; }
+.download {
+  padding: 40px;
+  background: linear-gradient(130deg,#83d8bc12,#ffffff04);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+}
+.status {
+  color: var(--accent);
+  font-size: 13px;
+}
+.line {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--border);
+}
+.line:last-child { border-bottom: none; }
+.muted { color: var(--muted); }
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 40px 24px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+@media(max-width:600px) {
+  .hero { padding-top: 70px; }
+  .links { gap: 14px; }
+  .download { padding: 24px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  * { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#">ISKRA<span> AI</span></a>
+    <div class="links">
+      <a href="#funkcje">Funkcje</a>
+      <a href="#pobierz">Pobierz</a>
+      <a href="#modele">Modele</a>
+      <a href="#rozwoj">Rozwój</a>
+      <a href="https://github.com/Wojciech-Slonina/iskra-ai">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <span class="tag">PROJEKT NOWEJ GENERACJI AI</span>
+  <h1>Inteligencja.<br>Bez abonamentu.</h1>
+  <p>
+    Iskra AI to rozwijany lokalny asystent sztucznej inteligencji.
+    Jeden ekosystem do rozmów, pracy, nauki i tworzenia.
+    Twój komputer. Twoje możliwości.
+  </p>
+  <a class="button" href="#pobierz">Pobierz Iskrę ↓</a>
+  <a class="button secondary" href="#funkcje">Poznaj możliwości</a>
+  <p style="font-size:13px">Windows · Projekt w aktywnym rozwoju</p>
+</header>
+
+<main>
+
+<section id="funkcje">
+  <h2>Jeden asystent. Wiele możliwości.</h2>
+  <p class="subtitle">Funkcje rozwijane w ramach projektu Iskra AI.</p>
+  <div class="grid">
+    <article class="card">
+      <div class="symbol">✦</div>
+      <h3>Inteligencja</h3>
+      <p>Rozmowy, analiza, programowanie i rozwiązywanie problemów.</p>
+    </article>
+    <article class="card">
+      <div class="symbol">◎</div>
+      <h3>Internet</h3>
+      <p>Wyszukiwanie informacji i dostęp do aktualnej wiedzy.</p>
+    </article>
+    <article class="card">
+      <div class="symbol">◇</div>
+      <h3>Generowanie obrazów</h3>
+      <p>Lokalne modele generatywne i przetwarzanie grafiki.</p>
+    </article>
+    <article class="card">
+      <div class="symbol">▶</div>
+      <h3>Multimedia</h3>
+      <p>Praca z filmami, dźwiękiem i rozwijane funkcje animacji oraz 3D.</p>
+    </article>
+    <article class="card">
+      <div class="symbol">⌘</div>
+      <h3>Iskra Work</h3>
+      <p>Realizacja zadań, korzystanie z narzędzi i praca z plikami.</p>
+    </article>
+    <article class="card">
+      <div class="symbol">↻</div>
+      <h3>Learning Engine</h3>
+      <p>Planowany system zdobywania wiedzy i samodoskonalenia pod kontrolą właściciela.</p>
+    </article>
+  </div>
+</section>
+
+<section id="pobierz">
+  <h2>Centrum pobierania</h2>
+  <p class="subtitle">Oficjalne wydania projektu Iskra AI.</p>
+  <div class="download">
+    <span class="status" id="release-status" aria-live="polite">
+      Sprawdzanie najnowszej wersji…
+    </span>
+    <h2>Iskra AI dla Windows</h2>
+    <p id="release-info" class="muted">
+      Pobieranie informacji z GitHub Releases.
+    </p>
+    <a id="download-button" class="button"
+       href="https://github.com/Wojciech-Slonina/iskra-ai/releases">
+      Zobacz wydania
+    </a>
+    <a class="button secondary"
+       href="https://github.com/Wojciech-Slonina/iskra-ai/releases">
+      Historia aktualizacji
+    </a>
+  </div>
+  <div class="card" style="margin-top:20px">
+    <div class="line"><strong>Windows</strong><span>Platforma główna</span></div>
+    <div class="line"><strong>Linux</strong><span class="muted">Planowane</span></div>
+    <div class="line"><strong>macOS</strong><span class="muted">Planowane</span></div>
+    <div class="line"><strong>Android</strong><span class="muted">Planowane</span></div>
+    <div class="line"><strong>iOS</strong><span class="muted">Planowane</span></div>
+  </div>
+</section>
+
+<section id="modele">
+  <h2>Ekosystem modeli AI</h2>
+  <p class="subtitle">Modele używane lub przewidziane do integracji.</p>
+  <div class="grid">
+    <div class="card"><h3>Qwen</h3><p>Rozmowy, kod i rozumowanie.</p></div>
+    <div class="card"><h3>Bielik</h3><p>Przetwarzanie języka polskiego.</p></div>
+    <div class="card"><h3>Gemma</h3><p>Planowana analiza multimodalna.</p></div>
+    <div class="card"><h3>FLUX</h3><p>Generowanie obrazów.</p></div>
+    <div class="card"><h3>Z-Image</h3><p>Generowanie grafiki.</p></div>
+    <div class="card"><h3>Wan</h3><p>Planowane generowanie wideo.</p></div>
+    <div class="card"><h3>Whisper</h3><p>Rozpoznawanie mowy.</p></div>
+  </div>
+</section>
+
+<section id="wymagania">
+  <h2>Wymagania sprzętowe</h2>
+  <div class="card">
+    <div class="line"><strong>System</strong><span>Windows 64-bit</span></div>
+    <div class="line"><strong>RAM</strong><span>16 GB zalecane na początek</span></div>
+    <div class="line"><strong>Procesor</strong><span>Nowoczesny procesor wielordzeniowy</span></div>
+    <div class="line"><strong>GPU</strong><span>Zależnie od modelu i silnika</span></div>
+    <div class="line"><strong>Dysk</strong><span>Zależnie od wybranych modeli</span></div>
+    <p>Wymagania są orientacyjne i będą aktualizowane po testach.</p>
+  </div>
+</section>
+
+<section id="rozwoj">
+  <h2>Przyszłość Iskry</h2>
+  <p class="subtitle">Plan dalszego rozwoju projektu.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Inteligentny rdzeń</h3>
+      <p>Dynamiczny dobór modeli, narzędzi i metod rozwiązywania problemów.</p>
+    </div>
+    <div class="card">
+      <h3>Automatyczne aktualizacje</h3>
+      <p>Instalatory, opcjonalne komponenty i bezpieczna dystrybucja nowych wersji.</p>
+    </div>
+    <div class="card">
+      <h3>Autonomiczna nauka</h3>
+      <p>Rozwój wiedzy, analiza błędów i testowanie nowych umiejętności.</p>
+    </div>
+    <div class="card">
+      <h3>Control Center</h3>
+      <p>Zarządzanie instalacjami, uprawnieniami i zatwierdzaniem aktualizacji.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pomoc">
+  <h2>Pomoc i dokumentacja</h2>
+  <div class="card">
+    <p>Masz problem z Iskrą lub pomysł na nową funkcję?</p>
+    <a class="button secondary"
+       href="https://github.com/Wojciech-Slonina/iskra-ai/issues">
+      Zgłoś problem
+    </a>
+    <a class="button secondary"
+       href="https://github.com/Wojciech-Slonina/iskra-ai">
+      Dokumentacja GitHub
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>ISKRA AI</strong>
+  <p>Projekt niezależnego, lokalnego asystenta AI.</p>
+  <p>© <span id="year"></span> Iskra AI · Wszystkie prawa zastrzeżone.</p>
+</footer>
+
+<script>
+const repository = "Wojciech-Slonina/iskra-ai";
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+async function loadRelease() {
+  const status = document.getElementById("release-status");
+  const info = document.getElementById("release-info");
+  const button = document.getElementById("download-button");
+
+  try {
+    const response = await fetch(
+      "https://api.github.com/repos/" +
+      repository + "/releases/latest"
+    );
+
+    if (response.status === 404) {
+      status.textContent = "W przygotowaniu";
+      info.textContent =
+        "Pierwsze publiczne wydanie nie zostało jeszcze opublikowane.";
+      return;
+    }
+
+    if (!response.ok) throw new Error("GitHub API");
+
+    const release = await response.json();
+
+    status.textContent = "Najnowsza wersja: " + release.tag_name;
+    info.textContent =
+      "Data publikacji: " +
+      new Date(release.published_at).toLocaleDateString("pl-PL");
+
+    const installer = release.assets.find(asset =>
+      /^Iskra.*\.exe$/i.test(asset.name)
+    );
+
+    if (installer) {
+      const url = new URL(installer.browser_download_url);
+      if (url.protocol === "https:" &&
+          url.hostname === "github.com" &&
+          url.pathname.startsWith("/" + repository + "/releases/download/")) {
+        button.href = url.href;
+        button.textContent = "Pobierz Iskrę " + release.tag_name;
+      }
+    }
+  } catch {
+    status.textContent = "Informacje chwilowo niedostępne";
+    info.textContent =
+      "Sprawdź dostępne wydania bezpośrednio na GitHubie.";
+  }
+}
+
+loadRelease();
+</script>
+
+</body>
+</html>
